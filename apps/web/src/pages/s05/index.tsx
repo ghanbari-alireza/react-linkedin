@@ -9,12 +9,18 @@ export default function S05() {
         setShowIncomplete,
         showIncomplete,
         sortTasks,
-        sortTaskBy
+        sortTaskBy,
+        addTask,
+        toggleTaskDone,
+        removeTask,
+        editMessage
     } = useTasks()
 
     return (
         <div className="p-4 space-y-4">
-            <TaskForm />
+            <TaskForm
+                addTask={addTask}
+            />
             <TaskControls
                 setShowIncomplete={setShowIncomplete}
                 showIncomplete={showIncomplete}
@@ -24,6 +30,9 @@ export default function S05() {
             <TaskList
                 tasks={tasks}
                 showIncomplete={showIncomplete}
+                toggleTaskDone={toggleTaskDone}
+                removeTask={removeTask}
+                editMessage={editMessage}
             />
         </div>
     )

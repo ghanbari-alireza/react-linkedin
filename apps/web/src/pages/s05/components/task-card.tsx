@@ -1,11 +1,23 @@
 import { Button } from "@workspace/ui/components/button";
 import { Item, ItemActions, ItemContent, ItemMedia, ItemTitle } from "@workspace/ui/components/item";
-import { Check, Trash, X } from "lucide-react";
-import type { Task } from "../data";
+import { CircleCheck, CircleX, Edit, Trash } from "lucide-react";
+import type { Task } from "../model";
 
+type Props = {
+    toggleTaskDone: (id: number) => void;
+    removeTask: (id: number) => void;
+    setEditTaskId: (id: number) => void;
+} & Task
 
-
-export const TaskCard = ({ completed, message, priority }: Task) => {
+export const TaskCard = ({
+    id,
+    completed,
+    message,
+    priority,
+    toggleTaskDone,
+    removeTask,
+    setEditTaskId
+}: Props) => {
 
     return (
         <Item data-completed={completed} variant={"outline"} size={"sm"} className="group/todo">
@@ -22,15 +34,24 @@ export const TaskCard = ({ completed, message, priority }: Task) => {
             <ItemActions>
                 <Button
                     size={"icon"}
+                    variant={"outline"}
+                    onClick={() => setEditTaskId(id)}
+                >
+                    <Edit />
+                </Button>
+                <Button
+                    size={"icon"}
                     variant={"destructive"}
+                    onClick={() => removeTask(id)}
                 >
                     <Trash />
                 </Button>
                 <Button
                     size={"icon"}
                     variant={"secondary"}
+                    onClick={() => toggleTaskDone(id)}
                 >
-                    {completed ? <X /> : <Check />}
+                    {completed ? <CircleX /> : <CircleCheck />}
                 </Button>
             </ItemActions>
         </Item>
