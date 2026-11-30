@@ -1,8 +1,8 @@
 import { ItemGroup } from "@workspace/ui/components/item";
-import { TaskCard } from "./task-card";
-import type { NewTask, Task } from "../model";
-import { EditTask } from "./edit-task";
 import { useState } from "react";
+import type { Task } from "../model";
+import { EditTask } from "./edit-task";
+import { TaskCard } from "./task-card";
 
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
     showIncomplete: boolean;
     toggleTaskDone: (id: number) => void;
     removeTask: (id: number) => void;
-    editMessage: (id: number, newTask: NewTask) => void;
+    editMessage: (task: Task) => void;
 }
 
 

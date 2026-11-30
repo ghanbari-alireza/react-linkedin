@@ -4,17 +4,19 @@ import { Input } from "@workspace/ui/components/input";
 import { Item, ItemActions, ItemContent } from "@workspace/ui/components/item";
 import { Check, X } from "lucide-react";
 import React from "react";
-import type { NewTask, Task } from "../model";
+import type { Task } from "../model";
 
 type Props = {
     setEditTaskId: (id: number | null) => void;
-    editMessage: (id: number, task: NewTask) => void;
+    editMessage: (task: Task) => void;
+
 } & Task
 
 export const EditTask = ({
     id,
     message,
     priority,
+    completed,
     setEditTaskId,
     editMessage
 }: Props) => {
@@ -30,7 +32,7 @@ export const EditTask = ({
 
         if (!message || Number.isNaN(priority)) return;
 
-        editMessage(id, { message, priority });
+        editMessage({ id, message, priority, completed });
         setEditTaskId(null);
     };
 
