@@ -1,9 +1,15 @@
+
 import { Button } from '@workspace/ui/components/button';
 import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from '@workspace/ui/components/card';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import React from 'react'
+import type { Question } from '../question.type';
+import { Field, FieldDescription, FieldLabel, FieldLegend, FieldSet } from '@workspace/ui/components/field';
+import { RadioGroup, RadioGroupItem } from '@workspace/ui/components/radio-group';
+interface Props {
+    question: Question
+}
 
-export const QCard = () => {
+export const QCard = ({ question }: Props) => {
     return (
         <Card>
             <CardHeader>
@@ -16,16 +22,42 @@ export const QCard = () => {
             </CardHeader>
             <CardContent>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="bg-muted">
-                        media
+
+                    <div className="bg-muted rounded-md overflow-hidden">
+                        {
+                            question.type === "image"
+                                ?
+                                <img src={question.image} alt={`image ${question.id}`} />
+                                :
+                                question.type === "video"
+                                    ?
+                                    <video src={question.video} />
+                                    : null
+                        }
                     </div>
-                    <div>
-                        what does a red traffic light mean?
-                        <p>1</p>
-                        <p>2</p>
-                        <p>3</p>
-                        <p>4</p>
-                    </div>
+
+
+                    <FieldSet>
+                        <FieldLegend variant="label">Question {question.id}</FieldLegend>
+                        <FieldDescription>
+                            {question.question}
+                        </FieldDescription>
+
+                        <RadioGroup>
+                            {
+                                question.options.map(
+                                    option =>
+                                        <Field key={option} orientation="horizontal" className="bg-muted p-2">
+                                            <RadioGroupItem value={option} id={option} />
+                                            <FieldLabel htmlFor={option} className="font-normal">
+                                                {option}
+                                            </FieldLabel>
+                                        </Field>
+                                )
+                            }
+                        </RadioGroup>
+                    </FieldSet>
+
                 </div>
             </CardContent>
             <CardFooter className="flex justify-between">
