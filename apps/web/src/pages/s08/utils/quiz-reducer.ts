@@ -38,3 +38,4 @@ export const quizReducer = (state: State, action: Action, questionLength: number
     }
 
 }
+
