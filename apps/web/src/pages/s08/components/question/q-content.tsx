@@ -12,35 +12,31 @@ import {
 } from "@workspace/ui/components/radio-group"
 import type { State } from "../../hooks/use-quiz"
 import type { Question } from "../../question.type"
+import { QMedia } from "./q-media"
 
 interface Props {
   state: State
   question: Question
+  onAnswer: (value: number) => void
 }
 
-export const QContent = ({ question, state }: Props) => (
+export const QContent = ({ question, state, onAnswer }: Props) => (
   <CardContent>
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      <div className="overflow-hidden rounded-md bg-muted">
-        {question.type === "image" ? (
-          <img src={question.image} alt={`image ${question.id}`} />
-        ) : question.type === "video" ? (
-          <video src={question.video} />
-        ) : null}
-      </div>
+      <QMedia question={question} />
 
       <FieldSet>
         <FieldLegend variant="label">Question {question.id}</FieldLegend>
         <FieldDescription>{question.question}</FieldDescription>
 
-        <RadioGroup className="grid grid-cols-2">
-          {question.options.map((option) => (
+        <RadioGroup onValueChange={onAnswer} className="grid grid-cols-2">
+          {question.options.map((option, _) => (
             <Field
               key={option}
               orientation="horizontal"
               className="rounded-md bg-muted p-2"
             >
-              <RadioGroupItem value={option} id={option} />
+              <RadioGroupItem value={_} id={option} />
               <FieldLabel htmlFor={option} className="font-normal">
                 {option}
               </FieldLabel>

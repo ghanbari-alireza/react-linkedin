@@ -17,19 +17,24 @@ const initialState: State = {
 }
 
 export const useQuiz = () => {
+  const length = questions.length
+
   const [state, dispatch] = useReducer(
-    (state: State, action: Action) =>
-      quizReducer(state, action, questions.length),
+    (state: State, action: Action) => quizReducer(state, action, length),
     initialState
   )
 
   const question = questions[state.currentQuestion]
 
-
+  const score = state.answers.reduce((acc, answer, i) => {
+    return answer === questions[i].correctAnswer ? acc + 1 : acc
+  }, 0)
 
   return {
     state,
     dispatch,
     question,
+    length,
+    score,
   }
 }

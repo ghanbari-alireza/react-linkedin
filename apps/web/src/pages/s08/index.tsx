@@ -1,27 +1,34 @@
 import { Card, CardContent } from "@workspace/ui/components/card"
-import { Banner } from "./components/banner"
+import { Pagination } from "./components/pagination"
 import { ProgressBar } from "./components/progress-bar"
 import { QCard } from "./components/question/q-card"
 import { ResultView } from "./components/result-view"
 import { TempCard } from "./components/temp-card"
 import { useQuiz } from "./hooks/use-quiz"
-import { Pagination } from "./components/pagination"
+import { questions } from "./questions.data"
 
 export default function S08() {
-  const { dispatch, state, question } = useQuiz()
+  const { dispatch, state, question, length, score } = useQuiz()
   const nextQ = () => dispatch({ type: "NEXT" })
   const prevQ = () => dispatch({ type: "PREV" })
+  const handleAnswer = (index: number) =>
+    dispatch({ type: "ANSWER", payload: index })
+
   return (
-    <div className="p-4">
+    <div className="px-4 py-8">
+      <ProgressBar current={state.currentQuestion} total={length} />
       <Card>
         <TempCard dispatch={dispatch} state={state} />
-        <ProgressBar />
-        <Banner />
         <CardContent>
           {state.submitted ? (
-            <ResultView />
+            <ResultView
+              questions={questions}
+              answers={state.answers}
+              length={length}
+              score={score}
+            />
           ) : (
-            <QCard state={state} question={question} />
+            <QCard state={state} question={question} onAnswer={handleAnswer} />
           )}
         </CardContent>
         <Pagination nextQ={nextQ} prevQ={prevQ} />
