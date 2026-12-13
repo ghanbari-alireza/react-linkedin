@@ -19,5 +19,10 @@
   },
   "rtl": false,
   "menuColor": "default",
-  "menuAccent": "subtle"
+  "menuAccent": "subtle",
+  "registries": {
+    "@spell": "https://spell.sh/r/{name}.json",
+    "@reui": "https://reui.io/r/{style}/{name}.json",
+    "@shadcnhooks": "https://shadcn-hooks.com/r/{name}.json"
+  }
 }

@@ -1,5 +1,5 @@
 import { Button } from "@workspace/ui/components/button";
-import { FieldGroup, FieldLegend, FieldSet, FieldTitle } from "@workspace/ui/components/field";
+import { FieldGroup, FieldLegend, FieldSet } from "@workspace/ui/components/field";
 import { Input } from "@workspace/ui/components/input";
 import { Circle } from "lucide-react";
 import type React from "react";

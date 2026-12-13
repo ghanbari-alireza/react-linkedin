@@ -3,7 +3,7 @@ import { Badge } from "@workspace/ui/components/badge";
 import { Card, CardContent } from "@workspace/ui/components/card";
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@workspace/ui/components/item";
 import { Bath, DoorClosed, Scan, type LucideIcon } from "lucide-react";
-import NoProfile from "/images/vila-no-profile.png";
+import NoProfile from "../../../../../../../../../../images/vila-no-profile.png";
 
 export const Property = (property: PropertyType) => {
 

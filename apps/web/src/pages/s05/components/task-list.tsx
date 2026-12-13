@@ -8,18 +8,12 @@ import { TaskCard } from "./task-card";
 interface Props {
     tasks: Task[];
     showIncomplete: boolean;
-    toggleTaskDone: (id: number) => void;
-    removeTask: (id: number) => void;
-    editMessage: (task: Task) => void;
 }
 
 
 export const TaskList = ({
     tasks,
     showIncomplete,
-    toggleTaskDone,
-    removeTask,
-    editMessage
 }: Props) => {
     const [editTaskId, setEditTaskId] = useState<number | null>(null);
 
@@ -34,13 +28,10 @@ export const TaskList = ({
                             editTaskId === task.id
                                 ? <EditTask
                                     setEditTaskId={setEditTaskId}
-                                    editMessage={editMessage}
                                     {...task}
                                 />
                                 : <TaskCard
                                     key={task.id}
-                                    toggleTaskDone={toggleTaskDone}
-                                    removeTask={removeTask}
                                     setEditTaskId={setEditTaskId}
                                     {...task}
 
