@@ -2,10 +2,10 @@
 // import { Button } from "@workspace/ui/components/button"
 
 // import S03 from "./pages/s03";
- import S13Timer from "./pages/s13-timer";
+ import S17Weather from "./pages/s17-weather";
 
 export function App() {
-  return <S13Timer />
+  return <S17Weather />
   // return <S01 />
   // return (
   //   <div className="flex min-h-svh p-6">
